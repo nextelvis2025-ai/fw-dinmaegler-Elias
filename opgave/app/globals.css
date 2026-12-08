@@ -1,0 +1,91 @@
+body {
+    margin: 0;
+    color: #222;
+    font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+
+.parentBox {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 2px;
+}
+
+.DanskeHjem p,
+.Synes p,
+.TwoTests p {
+    margin: 0;
+}
+    
+.Famely {
+    grid-column: span 3 / span 3;
+    grid-row: span 4 / span 4;
+    grid-column-start: 4;
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.DanskeHjem {
+    grid-column: span 3 / span 3;
+    grid-column-start: 7;
+    align-self: center;
+}
+
+.Synes {
+    grid-column: span 2 / span 2;
+    grid-column-start: 7;
+    grid-row-start: 2;
+    align-self: center;
+}
+
+.TwoTests {
+    grid-column: span 3 / span 3;
+    grid-column-start: 7;
+    grid-row-start: 3;
+    align-self: center;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.IconsNumbers {
+    grid-column: span 3 / span 3;
+    grid-column-start: 7;
+    grid-row-start: 4;
+}
+
+.BestSaltop {
+    grid-column: span 2 / span 2;
+    grid-column-start: 4;
+    grid-row-start: 6;
+}
+
+.butikerTop74 {
+    grid-column: span 2 / span 2;
+    grid-column-start: 6;
+    grid-row-start: 6;
+}
+
+.TilmedTop {
+    grid-column: span 2 / span 2;
+    grid-column-start: 8;
+    grid-row-start: 6;
+}
+
+.BestSalbotom {
+    grid-column: span 2 / span 2;
+    grid-column-start: 4;
+    grid-row-start: 7;
+}
+
+.butiker74 {
+    grid-column: span 2 / span 2;
+    grid-column-start: 6;
+    grid-row-start: 7;
+}
+
+.TilmedBottom {
+    grid-column: span 2 / span 2;
+    grid-column-start: 8;
+    grid-row-start: 7;
+}
