@@ -1,0 +1,229 @@
+.house-detail {
+  background: #fff;
+  color: #242a33;
+}
+
+.house-detail__container {
+  width: min(980px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 0 0 72px;
+}
+
+.house-detail__loading-image {
+  width: 100vw;
+  height: clamp(300px, 32vw, 520px);
+  margin-left: calc(50% - 50vw);
+  background: linear-gradient(100deg, #e8ebef 25%, #f5f6f7 45%, #e8ebef 65%);
+  background-size: 300% 100%;
+  /* animation: house-detail-loading 1.5s ease-in-out infinite; */
+}
+
+.house-detail__loading-text {
+  color: #727985;
+}
+
+@keyframes house-detail-loading {
+  to {
+    background-position: -150% 0;
+  }
+}
+
+.house-gallery {
+  position: relative;
+  width: 100%;
+  height: clamp(300px, 32vw, 520px);
+  overflow: hidden;
+  background: #e4e7eb;
+}
+
+.house-gallery__main {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+
+
+.house-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid #e4e7eb;
+  padding: 24px 0;
+}
+
+.house-overview__address h1 {
+  margin: 0 0 5px;
+  color: #1d2b43;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.house-overview__address p {
+  margin: 0;
+  color: #242a33;
+  font-size: 15px;
+}
+
+.house-overview__price {
+  justify-self: end;
+  margin: 0;
+  color: #1d2b43;
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.house-detail__quick-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.house-detail__quick-links a {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  padding: 0 8px;
+  border-radius: 4px;
+  color: #7a7e83;
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.house-detail__quick-links a:hover {
+  color: #1d2b43;
+}
+
+.house-detail__quick-links a:focus-visible,
+.house-gallery a:focus-visible {
+  outline: 2px solid #52657f;
+  outline-offset: 3px;
+}
+
+.house-facts {
+  border-bottom: 1px solid #e4e7eb;
+  padding: 28px 0 22px;
+}
+
+.house-facts h2,
+.house-description h2,
+.house-agent h2 {
+  margin: 0 0 22px;
+  color: #1d2b43;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.house-facts__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 44px;
+}
+
+.house-facts__grid dl {
+  min-width: 0;
+  margin: 0;
+}
+
+.house-detail__fact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 6px 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.house-detail__fact dt {
+  color: #333942;
+}
+
+.house-detail__fact dd {
+  margin: 0;
+  color: #242a33;
+  font-weight: 400;
+  text-align: right;
+}
+
+.house-facts::after {
+  display: block;
+  padding-top: 16px;
+  color: #85898e;
+  content: "...";
+  font-size: 12px;
+  text-align: center;
+}
+
+.house-detail__lower {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+  align-items: start;
+  gap: 64px;
+  padding: 30px 0 40px;
+}
+
+.house-description p {
+  margin: 0 0 18px;
+  color: #333942;
+  font-size: 14px;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+.house-agent__card {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.85fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+  border: 1px solid #e2e5e9;
+  padding: 24px;
+}
+
+.house-agent__image {
+  position: relative;
+  min-height: 190px;
+  background: #eef0f3;
+}
+
+.house-agent__image img {
+  object-fit: cover;
+}
+
+.house-agent__info {
+  min-width: 0;
+}
+
+.house-agent__info h3 {
+  margin: 0 0 5px;
+  color: #242a33;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.house-agent__info p {
+  margin: 0 0 16px;
+  color: #727985;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.house-agent__info a {
+  display: block;
+  overflow-wrap: anywhere;
+  margin-top: 10px;
+  color: #354c6a;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.house-agent__info a:hover {
+  text-decoration: underline;
+}
+

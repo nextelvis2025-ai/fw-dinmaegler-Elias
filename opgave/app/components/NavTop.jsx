@@ -1,41 +1,46 @@
+"use client";
+
+import Link from "next/link";
+import { useFavorites } from "@/lib/favorites-context";
+import { useHydrated } from "@/lib/use-hydrated";
 import "./NavTop.css";
 
 export default function Navtop() {
-    return (
+  const hasHydrated = useHydrated();
+  const { authReady, isAuthenticated } = useFavorites();
 
-<div>
-        <nav className="navtopBlue">
-<div className="links">
-                <p className="chiled1">4000@dinmaegler.com</p>
-                <p className="chiled3">+45 7070 4000</p>
-                <a className="chiled4" href="/LogInd">Log ind</a>
-            </div>
-
-        </nav>
-
-
-<nav className="navtop">
-            <img className="logo3" src="/content/Logo.png" alt="Din Mægler" />
-            <div className="links">
-                <a className="logo7" href="/">Boliger til salg</a>
-                <a className="logo6" href="/frivillig">Mæglere</a>
-                <a className="logo5" href="/adopter">Mine favoritter</a>
-                <a className="logo4" href="/adopter">Kontakt os</a>
-            </div>
-        </nav>
+  return (
+    <header className="site-header">
+      <nav className="navtopBlue" aria-label="Kontaktoplysninger">
+        <div className="navtopBlue__grid">
+          <div className="navtopBlue__item navtopBlue__email">
+            <i className="fa-solid fa-paper-plane" aria-hidden="true" />
+            <span>4000@dinmaegler.com</span>
+          </div>
+          <div className="navtopBlue__item navtopBlue__phone">
+            <i className="fa-solid fa-phone" aria-hidden="true" />
+            <span>+45 7070 4000</span>
+          </div>
+          <Link className="navtopBlue__item navtopBlue__login" href="/Logind">
+            <i className="fa-solid fa-user" aria-hidden="true" />
+            <span>Log ind</span>
+          </Link>
         </div>
-    )
+      </nav>
+
+      <nav className="navtop" aria-label="Hovednavigation">
+        <Link className="navtop__logo" href="/" aria-label="Din Mægler - Forside">
+          <img src="/content/Logo.png" alt="Din Mægler" />
+        </Link>
+        <div className="navtop__links">
+          <Link href="/BoligSalg">Boliger til salg</Link>
+          <Link href="/Arbejdere">Mæglere</Link>
+          {hasHydrated && authReady && isAuthenticated && (
+            <Link href="/favoritter">Mine favoritter</Link>
+          )}
+          <Link href="/KontaktOs">Kontakt os</Link>
+        </div>
+      </nav>
+    </header>
+  );
 }
-
-
-
-{/* <nav className="navtop">
-            <img className="chiled1" src="/content/Logo.png" alt="Din Mægler" />
-            <div className="links">
-                <a className="chiled7" href="/">Boliger til salg</a>
-                <a className="chiled6" href="/frivillig">Mæglere</a>
-                <a className="chiled5" href="/adopter">Mine favoritter</a>
-                <a className="chiled4" href="/adopter">Kontakt os</a>
-            </div>
-        </nav>
-        </div> */}

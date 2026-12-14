@@ -1,0 +1,107 @@
+.phone-app {
+  overflow: hidden;
+  background: #142a43;
+  color: #fff;
+}
+
+.phone-app__inner {
+  display: grid;
+  width: min(1080px, calc(100% - 48px));
+  min-height: 512px;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 0.9fr);
+  align-items: center;
+  gap: clamp(40px, 7vw, 100px);
+  margin: 0 auto;
+}
+
+.phone-app__content {
+  padding-block: 64px;
+}
+
+.phone-app__title {
+  margin: 0 0 22px;
+  color: inherit;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 700;
+  line-height: 1.65;
+}
+
+.phone-app__description {
+  max-width: 590px;
+  margin: 0 0 28px;
+  color: #f0f3f7;
+  font-size: 17px;
+  line-height: 2;
+}
+
+.phone-app__stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.phone-app__store {
+  display: inline-flex;
+  min-height: 62px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 20px;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+.phone-app__store svg {
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
+}
+
+.phone-app__store--google {
+  border: 1px solid #fff;
+  background: #fff;
+  color: #142a43;
+}
+
+.phone-app__store--google:hover {
+  border-color: #e4e9ef;
+  background: #e4e9ef;
+}
+
+.phone-app__store--apple {
+  border: 1px solid #d5dce5;
+  background: transparent;
+  color: #fff;
+}
+
+.phone-app__store--apple:hover {
+  background: rgb(255 255 255 / 12%);
+}
+
+.phone-app__store:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.phone-app__mockups {
+  position: relative;
+  display: flex;
+  height: 512px;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+}
+
+.phone-app__mockup {
+  display: block;
+  width: min(46%, 245px);
+  height: auto;
+  max-height: 460px;
+  object-fit: contain;
+  object-position: bottom;
+}

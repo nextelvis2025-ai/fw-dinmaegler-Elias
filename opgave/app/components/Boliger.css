@@ -1,0 +1,168 @@
+.boliger {
+  /* padding: 72px 24px; */
+  background: #f7f8fa;
+  color: #222;
+}
+
+.boliger__inner {
+  width: min(1080px, 100%);
+  margin: 0 auto;
+}
+
+.boliger__title {
+  margin: 0;
+  color: #1d2b43;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.boliger__intro {
+  margin: 12px auto 36px;
+  color: #646a73;
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.Boligerparent {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+    
+.boliger-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(29 43 67 / 8%);
+}
+
+.boliger-card__link {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.boliger-card__link:focus-visible {
+  outline: 3px solid #52657f;
+  outline-offset: 3px;
+}
+
+.boliger-card__link:hover .boliger-card__address {
+  color: #52657f;
+}
+
+.boliger-card--loading {
+  min-height: 380px;
+  background: linear-gradient(100deg, #e8ebef 25%, #f5f6f7 45%, #e8ebef 65%);
+  background-size: 300% 100%;
+  animation: boliger-loading 1.5s ease-in-out infinite;
+}
+
+.boliger-card__image {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #e8ebef;
+}
+
+.boliger-card__image img {
+  object-fit: cover;
+}
+
+.boliger-card__body {
+  padding: 20px 22px 18px;
+}
+
+.boliger-card__address {
+  overflow: hidden;
+  margin: 0;
+  color: #222;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.boliger-card__location {
+  margin: 5px 0 16px;
+  color: #646a73;
+  font-size: 14px;
+}
+
+.boliger-card__type {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.boliger-card__details {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 12px;
+  font-size: 14px;
+}
+
+.boliger-card__energy {
+  display: inline-grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  place-items: center;
+  background: #eda85d;
+  color: #fff;
+  font-weight: 700;
+}
+
+.boliger-card__price {
+  margin-left: auto;
+  color: #222;
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+.boliger__empty {
+  margin: 0;
+  color: #646a73;
+  text-align: center;
+}
+
+@keyframes boliger-loading {
+  to {
+    background-position: -150% 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .boliger {
+    padding: 52px 20px;
+  }
+
+  .Boligerparent {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 420px) {
+  .boliger-card__body {
+    padding: 16px;
+  }
+
+  .boliger-card__details {
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .boliger-card__price {
+    font-size: 15px;
+  }
+}
