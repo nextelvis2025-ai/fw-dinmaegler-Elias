@@ -43,6 +43,13 @@
 .navtopBlue__login {
   grid-column: 11 / span 2;
   justify-self: end;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.4;
 }
 
 .navtop {
@@ -91,6 +98,7 @@
 }
 
 .navtopBlue a:focus-visible,
+.navtopBlue__login:focus-visible,
 .navtop__logo:focus-visible,
 .navtop__links a:focus-visible {
   outline: 2px solid currentColor;

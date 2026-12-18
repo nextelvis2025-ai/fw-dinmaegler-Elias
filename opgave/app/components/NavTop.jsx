@@ -1,13 +1,23 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useFavorites } from "@/lib/favorites-context";
 import { useHydrated } from "@/lib/use-hydrated";
 import "./NavTop.css";
 
 export default function Navtop() {
+  const router = useRouter();
   const hasHydrated = useHydrated();
   const { authReady, isAuthenticated } = useFavorites();
+  const clientIsAuthenticated =
+    hasHydrated && authReady && isAuthenticated;
+
+  function handleLogout() {
+    window.sessionStorage.removeItem("authToken");
+    window.dispatchEvent(new Event("dinmaegler-auth-changed"));
+    router.replace("/");
+  }
 
   return (
     <header className="site-header">
@@ -21,10 +31,21 @@ export default function Navtop() {
             <i className="fa-solid fa-phone" aria-hidden="true" />
             <span>+45 7070 4000</span>
           </div>
-          <Link className="navtopBlue__item navtopBlue__login" href="/Logind">
-            <i className="fa-solid fa-user" aria-hidden="true" />
-            <span>Log ind</span>
-          </Link>
+          {clientIsAuthenticated ? (
+            <button
+              className="navtopBlue__item navtopBlue__login"
+              type="button"
+              onClick={handleLogout}
+            >
+              <i className="fa-solid fa-user" aria-hidden="true" />
+              <span>Log ud</span>
+            </button>
+          ) : (
+            <Link className="navtopBlue__item navtopBlue__login" href="/Logind">
+              <i className="fa-solid fa-user" aria-hidden="true" />
+              <span>Log ind</span>
+            </Link>
+          )}
         </div>
       </nav>
 
@@ -35,7 +56,7 @@ export default function Navtop() {
         <div className="navtop__links">
           <Link href="/BoligSalg">Boliger til salg</Link>
           <Link href="/Arbejdere">Mæglere</Link>
-          {hasHydrated && authReady && isAuthenticated && (
+          {clientIsAuthenticated && (
             <Link href="/favoritter">Mine favoritter</Link>
           )}
           <Link href="/KontaktOs">Kontakt os</Link>
