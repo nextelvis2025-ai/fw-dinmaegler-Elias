@@ -1,0 +1,141 @@
+.parent {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    background: linear-gradient(to bottom, #F8F8FB 66%, #fff 66%);
+    color: #222;
+    font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+
+.footerContent {
+    grid-column: 1 / -1;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 48px 0 40px;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 0;
+    row-gap: 32px;
+    align-items: start;
+}
+
+.LogoText {
+    grid-column: 4 / span 5;
+    grid-row: 1;
+    max-width: 470px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.Logo {
+    display: block;
+    width: 160px;
+    height: auto;
+    margin-bottom: 12px;
+}
+
+.LogoText p,
+.BigBox p,
+.DMS p,
+.LayoutBy p {
+    margin: 0;
+}
+
+.BigBox {
+    grid-column: 4 / span 3;
+    grid-row: 2 / span 2;
+    display: grid;
+    width: min(100%, 300px);
+    box-sizing: border-box;
+    gap: 16px;
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 4px 20px rgb(29 43 67 / 6%);
+}
+
+.BigBoxparent {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 12px;
+    row-gap: 3px;
+    align-items: center;
+}
+
+.TextKids1 {
+    grid-row: 1 / span 2;
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border-radius: 50%;
+    background-color: #1d2b43;
+    color: #fff;
+}
+
+.contactLabel {
+    font-size: 12px;
+    color: #777;
+}
+
+.TextKids3 {
+    font-size: 12px;
+}
+
+.contactNote {
+    padding-top: 4px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.QuickLinks {
+    grid-column: 7 / span 3;
+    grid-row: 2;
+}
+
+.QuickLinks h3 {
+    margin: 0 0 12px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.LinkStuff {
+    display: grid;
+    gap: 8px;
+}
+
+.LinkStuff a {
+    color: inherit;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.LinkStuff a:hover {
+    text-decoration: underline;
+}
+
+.DMS {
+    grid-column: 7 / span 3;
+    grid-row: 3;
+    color: #777;
+    font-size: 12px;
+}
+
+.DMSLabel {
+    margin-bottom: 2px !important;
+}
+
+.DMSName {
+    color: #555;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.LayoutBy {
+    grid-column: span 12 / span 12;
+    padding: 14px 24px;
+    background-color: #1d2b43;
+    color: #fff;
+    text-align: center;
+    font-size: 13px;
+}

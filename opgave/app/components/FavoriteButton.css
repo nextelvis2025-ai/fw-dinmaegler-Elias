@@ -1,0 +1,76 @@
+.favorite-control {
+  position: relative;
+  display: inline-flex;
+}
+
+.favorite-button {
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 10px rgb(29 43 67 / 18%);
+  color: #647084;
+  cursor: pointer;
+  font-size: 19px;
+  transition:
+    color 150ms ease,
+    transform 150ms ease;
+}
+
+.favorite-button:hover:not(:disabled) {
+  transform: scale(1.06);
+}
+
+.favorite-button--saved {
+  color: #d83b4b;
+}
+
+.favorite-button:focus-visible {
+  outline: 2px solid #1d2b43;
+  outline-offset: 3px;
+}
+
+.favorite-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.favorite-control--card {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  right: 12px;
+}
+
+.favorite-control--detail .favorite-button {
+  width: 38px;
+  height: 38px;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  color: #7a7e83;
+  font-size: 16px;
+}
+
+.favorite-control--detail .favorite-button--saved {
+  color: #d83b4b;
+}
+
+.favorite-button__feedback {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 6px);
+  right: 0;
+  width: max-content;
+  max-width: min(260px, 80vw);
+  border-radius: 4px;
+  padding: 8px 10px;
+  background: #fff;
+  box-shadow: 0 2px 12px rgb(29 43 67 / 20%);
+  color: #9c2632;
+  font-size: 12px;
+  line-height: 1.4;
+}

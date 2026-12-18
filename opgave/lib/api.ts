@@ -67,6 +67,16 @@ export interface ApiFetchOptions {
   body?: unknown;
   token?: string;
   signal?: AbortSignal;
+  allowUnwrappedResponse?: boolean;
+}
+
+export interface AuthResponse {
+  token?: string;
+  accessToken?: string;
+  user?: {
+    token?: string;
+    accessToken?: string;
+  };
 }
 
 export class ApiError extends Error {
@@ -159,11 +169,19 @@ export async function apiFetch<T>(
     );
   }
 
-  if (typeof payload !== "object" || payload === null || !("data" in payload)) {
+  if (typeof payload !== "object" || payload === null) {
     throw new ApiError("The API returned an unexpected response.", response.status);
   }
 
-  return payload.data as T;
+  if ("data" in payload) {
+    return payload.data as T;
+  }
+
+  if (options.allowUnwrappedResponse) {
+    return payload as T;
+  }
+
+  throw new ApiError("The API returned an unexpected response.", response.status);
 }
 
 export const api = {
@@ -186,14 +204,16 @@ export const api = {
   },
   auth: {
     register: (body: { name: string; email: string; password: string }) =>
-      apiFetch<{ token: string }>("/auth/register", {
+      apiFetch<AuthResponse>("/auth/register", {
         method: "POST",
         body,
+        allowUnwrappedResponse: true,
       }),
     login: (body: { email: string; password: string }) =>
-      apiFetch<{ token: string }>("/auth/login", {
+      apiFetch<AuthResponse>("/auth/login", {
         method: "POST",
         body,
+        allowUnwrappedResponse: true,
       }),
     currentUser: <T = unknown>(token: string) =>
       apiFetch<T>("/users/me", { token }),

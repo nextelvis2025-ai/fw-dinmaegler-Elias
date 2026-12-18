@@ -89,3 +89,33 @@ body {
     grid-column-start: 8;
     grid-row-start: 7;
 }
+
+.SeAlleBoliger,
+.SeAlleMedarbejdere {
+    display: flex;
+    width: fit-content;
+    min-height: 62px;
+    align-items: center;
+    justify-content: center;
+    margin: 24px auto;
+    padding: 0 20px;
+    background: #1d2b43;
+    color: #fff;
+    font-size: 24px;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 150ms ease;
+    font-size: 15px;
+}
+
+.SeAlleBoliger:hover,
+.SeAlleMedarbejdere:hover {
+    background: #52657f;
+}
+
+.SeAlleBoliger:focus-visible,
+.SeAlleMedarbejdere:focus-visible {
+    outline: 3px solid #52657f;
+    outline-offset: 3px;
+}

@@ -1,0 +1,57 @@
+.error-page {
+  display: grid;
+  min-height: 480px;
+  flex: 1;
+  place-items: center;
+  background: #fff;
+  color: #1d2b43;
+  text-align: center;
+}
+
+.error-page__inner {
+  width: min(520px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 72px 0;
+}
+
+.error-page__title {
+  margin: 0;
+  color: #bfc8d6;
+  font-family: Arial, sans-serif;
+  font-size: clamp(72px, 12vw, 120px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+
+.error-page__message {
+  margin: 18px 0 28px;
+  color: #737b87;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.error-page__button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 2px;
+  padding: 0 20px;
+  background: #1d2b43;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.error-page__button:hover {
+  background: #52657f;
+}
+
+.error-page__button:focus-visible {
+  outline: 3px solid #52657f;
+  outline-offset: 3px;
+}
