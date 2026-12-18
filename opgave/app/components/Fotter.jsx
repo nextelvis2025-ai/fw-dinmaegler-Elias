@@ -1,4 +1,5 @@
 import "./Fotter.css";
+import Link from "next/link";
 
 export default function Fotter() {
     return (
@@ -46,10 +47,10 @@ export default function Fotter() {
                 <nav className="QuickLinks" aria-label="Quick Links">
                     <h3>Quick Links</h3>
                     <div className="LinkStuff">
-                        <a href="">Boliger til salg</a>
-                        <a href="">Mæglere</a>
-                        <a href="">Kontakt os</a>
-                        <a href="">Log ind / bliv bruger</a>
+                        <Link href="/BoligSalg">Boliger til salg</Link>
+                        <Link href="/Arbejdere">Mæglere</Link>
+                        <Link href="/KontaktOs">Kontakt os</Link>
+                        <Link href="/Logind">Log ind / bliv bruger</Link>
                     </div>
                 </nav>
 

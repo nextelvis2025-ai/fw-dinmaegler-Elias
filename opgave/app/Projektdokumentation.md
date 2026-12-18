@@ -98,11 +98,6 @@ Jeg synes, jeg er kommet godt i mål med projektet og mener det ser godt ud og f
 
 
 
+Skalering 
 
-
-
-
-
-
-
-Skalering
+Hvis siden skulle håndtere flere boliger og brugere, ville jeg hente boligdata i mindre portioner med pagination og filtrere dem på serveren. Caching af boligdata og optimering af billeder kunne også gøre siden hurtigere. Til sidst ville jeg tilføje overvågning af fejl og svartider, så problemer bliver opdaget, når trafikken vokser.

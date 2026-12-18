@@ -30,8 +30,9 @@
 
 .house-gallery {
   position: relative;
-  width: 100%;
+  width: 100vw;
   height: clamp(300px, 32vw, 520px);
+  margin-left: calc(50% - 50vw);
   overflow: hidden;
   background: #e4e7eb;
 }
@@ -40,6 +41,11 @@
   position: absolute;
   inset: 0;
   display: block;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: zoom-in;
 }
 
 
@@ -83,26 +89,190 @@
   gap: 12px;
 }
 
-.house-detail__quick-links a {
+.house-detail__quick-links > button {
   display: inline-flex;
   min-height: 38px;
   align-items: center;
+  justify-content: center;
+  border: 0;
   padding: 0 8px;
+  background: transparent;
   border-radius: 4px;
   color: #7a7e83;
+  cursor: pointer;
   font-size: 13px;
-  text-decoration: none;
   transition: color 150ms ease;
 }
 
-.house-detail__quick-links a:hover {
+.house-detail__quick-links > button:hover {
   color: #1d2b43;
 }
 
-.house-detail__quick-links a:focus-visible,
-.house-gallery a:focus-visible {
+.house-detail__quick-links > button:focus-visible,
+.house-gallery__main:focus-visible {
   outline: 2px solid #52657f;
   outline-offset: 3px;
+}
+
+.house-media-overlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 56px 24px;
+  background: rgb(17 24 34 / 88%);
+}
+
+.house-media-overlay__panel {
+  position: relative;
+  display: grid;
+  width: min(1120px, 100%);
+  max-height: calc(100dvh - 112px);
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: 18px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #fff;
+}
+
+.house-media-overlay__content {
+  position: relative;
+  width: 100%;
+  height: min(68vh, 720px, calc(100dvh - 200px));
+  min-height: 0;
+  overflow: hidden;
+  background: #10151d;
+}
+
+.house-media-overlay__content--floorplan {
+  background: #fff;
+}
+
+.house-media-overlay__content--map {
+  background: #e7e9ec;
+}
+
+.house-media-overlay__image {
+  object-fit: contain;
+}
+
+.house-media-overlay__map {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.house-media-overlay__close {
+  position: absolute;
+  z-index: 2;
+  top: -46px;
+  right: 0;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 50%;
+  background: rgb(17 24 34 / 35%);
+  color: #fff;
+  cursor: pointer;
+  font-size: 19px;
+}
+
+.house-media-overlay__arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  transform: translateY(-50%);
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 50%);
+  border-radius: 50%;
+  background: rgb(17 24 34 / 58%);
+  color: #fff;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.house-media-overlay__arrow--previous {
+  left: 18px;
+}
+
+.house-media-overlay__arrow--next {
+  right: 18px;
+}
+
+.house-media-overlay__counter {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  margin: 0;
+  border-radius: 3px;
+  padding: 5px 9px;
+  background: rgb(17 24 34 / 65%);
+  color: #fff;
+  font-size: 13px;
+}
+
+.house-media-overlay__toolbar {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+
+.house-media-overlay__toolbar > button {
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 0;
+  background: transparent;
+  color: rgb(255 255 255 / 78%);
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.house-media-overlay__toolbar > button:hover,
+.house-media-overlay__toolbar > button.is-active {
+  border-bottom-color: #fff;
+  color: #fff;
+}
+
+.house-media-overlay__close:focus-visible,
+.house-media-overlay__arrow:focus-visible,
+.house-media-overlay__toolbar > button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.favorite-control--overlay .favorite-button {
+  width: 44px;
+  height: 44px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: rgb(255 255 255 / 78%);
+}
+
+.favorite-control--overlay .favorite-button:hover {
+  color: #fff;
+}
+
+.favorite-control--overlay .favorite-button--saved {
+  color: #e54858;
+}
+
+.favorite-control--overlay .favorite-button:focus-visible {
+  outline-color: #fff;
 }
 
 .house-facts {

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Navtop from "./components/NavTop";
 import Hero from "./components/Hero";
 import Boliger from "./components/Boliger";
@@ -38,7 +39,10 @@ export default function Home() {
           There are many variations of passages of Lorem Ipsum available but the this in majority have suffered alteration in some
         </p>
       <Boliger />
-      <a className="SeAlleBoliger" href="/BoligSalg">Se alle boliger</a>
+      <Link className="SeAlleBoliger" href="/BoligSalg">
+        Se alle boliger
+      </Link>
+
       <Nyhedsbrev />
       <h2 className="medarbejdere__heading" id="medarbejdere-title">
           Mød vores engagerede medarbejdere
@@ -49,6 +53,9 @@ export default function Home() {
           Kontakt en af vores medarbejdere.
         </p>
       <Medarbejdere />
+      <Link className="SeAlleMedarbejdere" href="/Arbejdere">
+        Se alle medarbejdere
+      </Link>
       <PhoneApp />
 
       

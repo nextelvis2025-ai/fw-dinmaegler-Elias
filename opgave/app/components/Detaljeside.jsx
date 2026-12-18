@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { api } from "@/lib/api";
-import FavoriteButton from "./FavoriteButton";
+import BoligMedieViser from "./BoligMedieViser";
 import "./Detaljeside.css";
 
 const formatPrice = (price) =>
@@ -21,13 +21,7 @@ function Fact({ label, value }) {
   );
 }
 
-// The route supplies the shared header and footer around this property content.
 export default function Detaljeside({ home }) {
-  const [mainImage] = home.images;
-  const mainImageUrl = mainImage ? api.imageUrl(mainImage.path) : null;
-  const floorplanUrl = home.floorplan
-    ? api.imageUrl(home.floorplan.path)
-    : null;
   const descriptionParagraphs = home.description
     .replace(/\\n/g, "\n")
     .split(/\n+/)
@@ -36,73 +30,8 @@ export default function Detaljeside({ home }) {
 
   return (
     <main className="house-detail">
-      {mainImage && (
-        <section className="house-gallery" aria-label="Billeder af boligen">
-          <a
-            className="house-gallery__main"
-            href={mainImageUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`Åbn stort billede af ${home.address1}`}
-          >
-            <Image
-              src={mainImageUrl}
-              alt={`${home.type} på ${home.address1}`}
-              fill
-              priority
-              sizes="100vw"
-            />
-          </a>
-        </section>
-      )}
-
       <div className="house-detail__container">
-        <section className="house-overview" aria-label="Boligens overblik">
-          <div className="house-overview__address">
-            <h1>{home.address1}</h1>
-            <p>
-              {home.postalcode} {home.city}
-            </p>
-          </div>
-          <nav className="house-detail__quick-links" aria-label="Boliglinks">
-            {mainImage && (
-              <a
-                href={mainImageUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Åbn boligbilledet"
-              >
-                <i className="fa-solid fa-images"></i>
-              </a>
-            )}
-            {home.floorplan && (
-              <a
-                href={floorplanUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Åbn plantegningen"
-              >
-                <i className="fa-solid fa-layer-group"></i>
-              </a>
-            )}
-            {home.lat != null && home.long != null && (
-              <a
-                href={`https://www.google.com/maps?q=${home.lat},${home.long}`}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Vis boligens placering på kort"
-              >
-                <i className="fa-solid fa-location-dot"></i>
-              </a>
-            )}
-            <FavoriteButton
-              className="favorite-control--detail"
-              homeId={home.id}
-              homeName={home.address1}
-            />
-          </nav>
-          <p className="house-overview__price">{formatPrice(home.price)}</p>
-        </section>
+        <BoligMedieViser home={home} priceLabel={formatPrice(home.price)} />
 
         <section
           className="house-facts"
